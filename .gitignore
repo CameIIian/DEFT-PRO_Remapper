@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Local machine and developer settings
+.vscode/
+.idea/
+.codex/
+.agents/
+.aws/
+.config/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.desktop
+*.log
+*.bak
+*~
+
+# Exported profiles and local backups. Only the reviewed example belongs in Git.
+*.[jJ][sS][oO][nN]
+!/examples/work.json
+backups/
+profiles/

@@ -1,0 +1,10 @@
+{
+    "version": 1,
+    "device": "DEFT Pro TrackBall",
+    "name": "作業用",
+    "mapping": {
+        "1,277,1": "KEY_LEFTCTRL + KEY_C",
+        "1,278,1": "KEY_LEFTALT + KEY_TAB",
+        "1,279,1": "KEY_LEFTCTRL + KEY_V"
+    }
+}
