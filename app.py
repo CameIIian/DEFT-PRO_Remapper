@@ -328,12 +328,12 @@ class Window(Gtk.Window):
 
     def refresh(self):
         if not remap.connected():
-            status = "○  未接続"
+            color, status = "#ff9292", "未接続"
         elif remap.connected(f"input-remapper {remap.DEVICE} forwarded"):
-            status = "●  接続中・変換稼働中"
+            color, status = "#65edaa", "接続中・変換稼働中"
         else:
-            status = "●  接続中・変換なし"
-        self.status.set_text(status)
+            color, status = "#ffcf65", "接続中・変換なし"
+        self.status.set_markup(f'<span foreground="{color}" weight="bold">●  {status}</span>')
         self.profile.set_tooltip_text(f"自動適用の保存先　{self.target}")
         return True
 
@@ -460,6 +460,7 @@ class Window(Gtk.Window):
         self.busy = False
         self.set_sensitive(True)
         self.report(text, error)
+        self.refresh()
 
     def close_request(self, *_):
         if self.busy or not self.dirty:

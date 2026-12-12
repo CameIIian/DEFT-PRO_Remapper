@@ -62,6 +62,19 @@ class GuiTests(unittest.TestCase):
             self.assertEqual(app.remap.read(app.THEME_PATH, {})["mode"], mode)
             self.assertFalse(self.window.dirty)
 
+    def test_status_colors(self):
+        for mode in ("light", "dark"):
+            self.window.theme.set_active_id(mode)
+            for devices, text, color in [
+                ([True, True], "接続中・変換稼働中", "#65edaa"),
+                ([True, False], "接続中・変換なし", "#ffcf65"),
+                ([False], "未接続", "#ff9292"),
+            ]:
+                with patch("remap.connected", side_effect=devices):
+                    self.window.refresh()
+                self.assertEqual(self.window.status.get_text(), "●  " + text)
+                self.assertIn(color, self.window.status.get_label())
+
     def test_options(self):
         self.assertEqual(len(self.window.inputs), 12)
         for combo in self.window.inputs.values():
